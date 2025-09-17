@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIMI - Fashion Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f8f4f0',
+                        accent: '#D6A461',
+                        secondary: '#333333',
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        html.has-scroll-smooth {
+            overflow: hidden;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        [data-scroll-container] {
+            min-height: 100vh;
+        }
+        .hero-section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1983&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+        }
+        .hero-slide.active {
+            opacity: 1;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .dot {
+            height: 8px;
+            width: 8px;
+            margin: 0 5px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+        .active-dot {
+            background-color: white;
+        }
+    </style>
+  <!-- Barba.js CDN -->
+  <script src="https://unpkg.com/@barba/core"></script>
+  <link rel="stylesheet" href="barba-transition.css">
+</head>
+<body class="bg-primary text-secondary" data-scroll-container>
+  <div class="barba-transition-overlay"></div>
+  <div id="barba-wrapper" data-barba="wrapper">
+    <div data-barba="container" data-barba-namespace="home">
+    <!-- Hero Section with Navigation -->
+    <div class="hero-section relative">
+        <div class="absolute inset-0">
+            <div class="hero-slide active" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1983&q=80')"></div>
+            <div class="hero-slide" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')"></div>
+            <div class="hero-slide" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')"></div>
+        </div>
+        <!-- Navigation -->
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center relative z-50">
+            <div class="relative z-50">
+                <a href="#" class="text-white text-2xl font-serif font-bold tracking-wider">RIMI</a>
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold">
+                <a href="index.html" class="text-white hover:text-gray-200 nav-link">Home</a>
+                <a href="shop.html" class="text-white hover:text-gray-200 nav-link">Shop</a>
+                <a href="collections.html" class="text-white hover:text-gray-200 nav-link">Collections</a>
+                <a href="about.html" class="text-white hover:text-gray-200 nav-link">About</a>
+                <a href="contact.html" class="text-white hover:text-gray-200 nav-link font-medium">Contact</a>
+            </div>
+            <div class="flex items-center space-x-7">
+               
+                <a href="#" class="text-white hover:text-gray-200 relative">
+                    <i class="fas fa-heart"></i>
+                    <span class="absolute -top-2 -right-2  text-xs rounded-full h-4 w-4 flex items-center justify-center"></span>
+                </a>
+                <a href="cart.html" class="text-white hover:text-gray-200 relative">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"></span>
+                </a>
+                <a href="javascript:void(0)" id="profile-link" class="text-white hover:text-gray-200">
+                    <i class="fas fa-user"></i>
+                </a>
+            </div>
+        </nav>
+
+
+        <!-- Hero Content -->
+        <div class="container mx-auto px-6 flex flex-col items-start justify-center h-full relative z-50">
+            <div class="max-w-lg">
+                <h1 class="text-white text-5xl md:text-6xl font-serif font-bold leading-tight mb-4">Summer Collection 2025</h1>
+                <p class="text-white text-lg mb-8">Elevate your style with our newest arrivals</p>
+                <a href="shop.html" class="bg-white text-secondary px-6 py-3 rounded-sm inline-flex items-center transition-all hover:bg-gray-200">
+                    Shop Now
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Slider Dots -->
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+            <div class="dot active-dot" onclick="currentSlide(1)"></div>
+            <div class="dot" onclick="currentSlide(2)"></div>
+            <div class="dot" onclick="currentSlide(3)"></div>
+        </div>
+    </div>
+
+    <!-- Featured Products Section -->
+    <section class="py-16 container mx-auto px-6" data-scroll data-scroll-speed="1">
+        <h2 class="text-3xl font-serif font-bold text-center mb-12" data-scroll data-scroll-speed="2">Featured Products</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Product 1 -->
+            <div class="group">
+                <div class="relative overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=686&q=80" alt="Product" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <button class="bg-white text-secondary px-4 py-2 rounded-sm transform -translate-y-10 group-hover:translate-y-0 transition-transform duration-300">Quick View</button>
+                    </div>
+                </div>
+                <h3 class="text-lg font-medium">Floral Summer Dress</h3>
+                <p class="text-gray-600">$129.99</p>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="group">
+                <div class="relative overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=720&q=80" alt="Product" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <button class="bg-white text-secondary px-4 py-2 rounded-sm transform -translate-y-10 group-hover:translate-y-0 transition-transform duration-300">Quick View</button>
+                    </div>
+                </div>
+                <h3 class="text-lg font-medium">Elegant Evening Gown</h3>
+                <p class="text-gray-600">$249.99</p>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="group">
+                <div class="relative overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1550614000-4895a10e1bfd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Product" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <button class="bg-white text-secondary px-4 py-2 rounded-sm transform -translate-y-10 group-hover:translate-y-0 transition-transform duration-300">Quick View</button>
+                    </div>
+                </div>
+                <h3 class="text-lg font-medium">Casual Linen Blouse</h3>
+                <p class="text-gray-600">$89.99</p>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="group">
+                <div class="relative overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1566206091558-7f218b696731?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80" alt="Product" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <button class="bg-white text-secondary px-4 py-2 rounded-sm transform -translate-y-10 group-hover:translate-y-0 transition-transform duration-300">Quick View</button>
+                    </div>
+                </div>
+                <h3 class="text-lg font-medium">Designer Sunglasses</h3>
+                <p class="text-gray-600">$159.99</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-gray-100" data-scroll data-scroll-speed="1">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-serif font-bold mb-4">Join Our Newsletter</h2>
+            <p class="text-gray-600 mb-8 max-w-md mx-auto">Subscribe to our newsletter and be the first to know about new collections and exclusive offers.</p>
+            <form class="flex flex-col md:flex-row max-w-md mx-auto">
+                <input type="email" placeholder="Your email address" class="px-4 py-3 mb-2 md:mb-0 md:mr-2 w-full focus:outline-none">
+                <button type="submit" class="bg-secondary text-white px-6 py-3 hover:bg-opacity-90 transition-colors">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-serif font-bold mb-4">RIMI</h3>
+                    <p class="text-gray-300 mb-4">Elevating fashion with timeless elegance and contemporary designs.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Best Sellers</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Sale</a></li>
+                        <li><a href="collections.html" class="text-gray-300 hover:text-white">Collections</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Help</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>123 Fashion Street</li>
+                        <li>New York, NY 10001</li>
+                        <li>info@rimi.com</li>
+                        <li>+1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 RIMI. All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 text-sm hover:text-white">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 text-sm hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script src="js/slider.js"></script>
+    <script src="js/auth-check.js"></script>
+    <script src="js/cart.js"></script>
+    </div><!-- end barba container -->
+  </div><!-- end barba wrapper -->
+  <script src="barba-transitions.js"></script>
+</body>
+</html>
+

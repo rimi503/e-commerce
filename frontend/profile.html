@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - RIMI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f8f4f0',
+                        secondary: '#e8e0d5',
+                        accent: '#d2b48c',
+                        tertiary: '#f5f1ea',
+                        text: '#5d534a'
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'custom': '0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .profile-card {
+            transition: all 0.3s ease;
+        }
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: scale(1.03);
+        }
+        .profile-bg {
+            background-color: #d2b48c;
+        }
+        .profile-image {
+            position: relative;
+            overflow: hidden;
+        }
+        .profile-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            box-shadow: inset 0 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        .animate-on-load {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-primary text-text min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-secondary text-text px-6 py-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <div>
+                <a href="index.html" class="text-text text-2xl font-serif font-bold tracking-wider">RIMI</a>
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold">
+                <a href="index.html" class="text-text hover:text-accent transition duration-300">Home</a>
+                <a href="shop.html" class="text-text hover:text-accent transition duration-300">Shop</a>
+                <a href="collections.html" class="text-text hover:text-accent transition duration-300">Collections</a>
+                <a href="about.html" class="text-text hover:text-accent transition duration-300">About</a>
+                <a href="contact.html" class="text-text hover:text-accent transition duration-300">Contact</a>
+            </div>
+            <div class="flex items-center space-x-7">
+                <a href="#" class="text-text hover:text-accent transition duration-300">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="wishlist.html" class="text-text hover:text-accent transition duration-300 relative">
+                    <i class="fas fa-heart"></i>
+                    <span class="absolute -top-2 -right-2  text-white text-xs rounded-full h-5 w-5 flex items-center justify-center shadow-md"></span>
+                </a>
+                <a href="cart.html" class="text-text hover:text-accent transition duration-300 relative">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full h-5 w-5 flex items-center justify-center shadow-md"></span>
+                </a>
+                <a href="#" id="profile-link" class="text-accent hover:text-text transition duration-300">
+                    <i class="fas fa-user"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Header -->
+    <div class="container mx-auto px-6 py-8">
+        <div class="text-center mb-8 animate-on-load">
+            <h1 class="text-4xl font-serif font-bold mb-2 text-text">My Account</h1>
+            <p class="text-gray-600">Manage your profile and view your order history</p>
+        </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="container mx-auto px-6 pb-16">
+        <div class="max-w-5xl mx-auto">
+            <!-- Profile Overview -->
+            <div class="bg-white rounded-2xl shadow-custom overflow-hidden mb-10 animate-on-load profile-card">
+                <div class="bg-[#422006]/80 text-white p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-20 rounded-full -mr-20 -mt-20"></div>
+                    <div class="absolute bottom-0 left-0 w-40 h-40 bg-white opacity-20 rounded-full -ml-10 -mb-10"></div>
+                    <div class="md:flex items-center relative z-10">
+                        <div class="md:w-1/4 text-center md:text-left mb-6 md:mb-0">
+                            <div class="profile-image w-32 h-32 rounded-full bg-white mx-auto md:mx-0 mb-4 flex items-center justify-center p-1">
+                                <div class="w-full h-full rounded-full bg-tertiary flex items-center justify-center">
+                                    <i class="fas fa-user text-5xl text-accent"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:w-2/4 text-center md:text-left">
+                            <h2 id="profile-name" class="text-3xl font-bold mb-1">User Name</h2>
+                            <p id="profile-email" class="text-white opacity-75 mb-4">user@example.com</p>
+                            <div class="inline-flex items-center bg-white bg-opacity-30 px-4 py-2 rounded-full">
+                                <i class="fas fa-calendar-alt mr-2 text-white"></i>
+                                <span>Member since <span id="info-date" class="font-semibold">January 1, 2023</span></span>
+                            </div>
+                        </div>
+                        <div class="md:w-1/4 mt-6 md:mt-0 text-center md:text-right">
+                            <button id="logout-btn" class="bg-white text-text hover:bg-tertiary font-bold py-3 px-6 rounded-full shadow-md transition duration-300 flex items-center justify-center mx-auto md:ml-auto">
+                                <i class="fas fa-sign-out-alt mr-2 text-accent"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white rounded-xl shadow-custom p-6 text-center stat-card animate-on-load" style="animation-delay: 0.1s">
+                    <div class="w-16 h-16 bg-accent bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shopping-bag text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-1 text-text">Orders</h3>
+                    <p class="text-gray-500 mb-3">You haven't placed any orders yet</p>
+                    <a href="shop.html" class="text-accent hover:text-text font-semibold transition duration-300 inline-flex items-center">
+                        Start Shopping <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-custom p-6 text-center stat-card animate-on-load" style="animation-delay: 0.2s">
+                    <div class="w-16 h-16 bg-accent bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-1 text-text">Wishlist</h3>
+                    <p class="text-gray-500 mb-3">2 items in your wishlist</p>
+                    <a href="wishlist.html" class="text-accent hover:text-text font-semibold transition duration-300 inline-flex items-center">
+                        View Wishlist <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-custom p-6 text-center stat-card animate-on-load" style="animation-delay: 0.3s">
+                    <div class="w-16 h-16 bg-accent bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-1 text-text">Addresses</h3>
+                    <p class="text-gray-500 mb-3">No saved addresses</p>
+                    <a href="#" class="text-accent hover:text-text font-semibold transition duration-300 inline-flex items-center">
+                        Add Address <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Account Details -->
+            <div class="bg-white rounded-2xl shadow-custom overflow-hidden animate-on-load" style="animation-delay: 0.4s">
+                <div class="p-8">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center text-text">
+                        <i class="fas fa-user-circle mr-3 text-accent"></i> Account Information
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <div class="border-b border-gray-200 pb-4 mb-4">
+                                <h4 class="text-sm font-semibold text-gray-500 mb-1">FULL NAME</h4>
+                                <p id="info-name" class="text-lg font-medium text-text">User Name</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-500 mb-1">EMAIL ADDRESS</h4>
+                                <p id="info-email" class="text-lg font-medium text-text">user@example.com</p>
+                            </div>
+                        </div>
+                        <div class="bg-tertiary bg-opacity-50 p-6 rounded-xl">
+                            <h4 class="font-bold mb-3 flex items-center text-text">
+                                <i class="fas fa-shield-alt mr-2 text-accent"></i> Account Security
+                            </h4>
+                            <p class="text-gray-600 mb-4">Protect your account with these security features</p>
+                            <div class="flex items-center justify-between mb-3 p-3 bg-white rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-lock text-accent mr-3"></i>
+                                    <span class="text-text">Password</span>
+                                </div>
+                                <button id="change-password-btn" class="text-accent hover:underline">Change</button>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-white rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-mobile-alt text-accent mr-3"></i>
+                                    <span class="text-text">Two-factor Authentication</span>
+                                </div>
+                                <a href="#" class="text-accent hover:underline">Setup</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-text py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-serif font-bold mb-4">RIMI</h3>
+                    <p class="text-gray-600 mb-4">Elevating fashion with timeless elegance and contemporary designs.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-500 hover:text-accent transition duration-300"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-accent transition duration-300"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-accent transition duration-300"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-accent transition duration-300"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-accent transition duration-300">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-accent transition duration-300">Best Sellers</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-accent transition duration-300">Sale</a></li>
+                        <li><a href="collections.html" class="text-gray-600 hover:text-accent transition duration-300">Collections</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Help</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-accent transition duration-300">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-accent transition duration-300">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-accent transition duration-300">FAQ</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-accent transition duration-300">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>123 Fashion Street</li>
+                        <li>New York, NY 10001</li>
+                        <li>info@rimi.com</li>
+                        <li>+1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-300 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2023 RIMI. All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-500 text-sm hover:text-accent transition duration-300">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 text-sm hover:text-accent transition duration-300">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Password Change Modal -->
+    <div id="password-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-text">Change Password</h3>
+                <button id="close-modal" class="text-gray-500 hover:text-accent">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="password-form" class="space-y-4">
+                <div>
+                    <label for="current-password" class="block text-sm font-medium text-gray-700 mb-1">Current Password</label>
+                    <input type="password" id="current-password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-accent focus:border-accent" required>
+                </div>
+                <div>
+                    <label for="new-password" class="block text-sm font-medium text-gray-700 mb-1">New Password</label>
+                    <input type="password" id="new-password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-accent focus:border-accent" required>
+                </div>
+                <div>
+                    <label for="confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirm New Password</label>
+                    <input type="password" id="confirm-password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-accent focus:border-accent" required>
+                </div>
+                <div id="password-error" class="text-red-500 text-sm hidden"></div>
+                <div class="flex justify-end space-x-3 pt-2">
+                    <button type="button" id="cancel-password" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition duration-300">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-yellow-700/80 text-white rounded-lg hover:bg-opacity-90 transition duration-300">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/profile.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

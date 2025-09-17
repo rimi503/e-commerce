@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | RIMI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        .collection-item {
+            display: none;
+            transition: all 0.4s ease;
+            transform: scale(0.95);
+            opacity: 0;
+        }
+        .collection-item.show {
+            display: block;
+            animation: fadeIn 0.6s forwards;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active {
+            background-color: #8B5A2B;
+            color: white;
+        }
+        .collection-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .collection-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .filter-container {
+            position: relative;
+        }
+        .filter-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #8B5A2B, transparent);
+        }
+        .season-badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background-color: rgba(139, 90, 43, 0.8);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            backdrop-filter: blur(4px);
+        }
+        .collection-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .featured-collection {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .featured-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 3rem 2rem;
+            color: white;
+        }
+        .category-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            background-color: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+        }
+        .collection-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+        }
+        .collection-image {
+            transition: transform 0.5s ease;
+        }
+        .collection-card:hover .collection-image {
+            transform: scale(1.05);
+        }
+        .collection-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 2rem 1.5rem;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .collection-card:hover .collection-overlay {
+            opacity: 1;
+        }
+        .filter-pills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .filter-pill {
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            border: 1px solid #8B5A2B;
+            cursor: pointer;
+        }
+        .filter-pill.active {
+            background-color: #8B5A2B;
+            color: white;
+        }
+        .featured-section {
+            position: relative;
+            overflow: hidden;
+        }
+        .featured-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.05), transparent);
+            z-index: -1;
+        }
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .collection-info {
+            padding: 1.5rem;
+        }
+        .view-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            background-color: #8B5A2B;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .view-btn:hover {
+            background-color: #6d4522;
+        }
+        .collection-count {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            background-color: rgba(139, 90, 43, 0.1);
+            color: #8B5A2B;
+        }
+        .seasonal-highlight {
+            position: relative;
+            padding: 4rem 0;
+            overflow: hidden;
+        }
+        .seasonal-highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: -1;
+        }
+    </style>
+  <!-- Barba.js CDN -->
+  <script src="https://unpkg.com/@barba/core"></script>
+  <link rel="stylesheet" href="barba-transition.css">
+</head>
+<body class="bg-gray-50 font-sans" data-scroll-container>
+    <div class="barba-transition-overlay"></div>
+  <div  id="barba-wrapper" data-barba="wrapper">
+    <div data-barba="container" data-barba-namespace="collections">
+    <!-- Header/Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <a href="index.html" class="text-secondary text-2xl font-serif font-bold tracking-wider">RIMI</a>
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold">
+                <a href="index.html" class="text-secondary hover:text-gray-600 nav-link">Home</a>
+                <a href="shop.html" class="text-secondary hover:text-gray-600 nav-link">Shop</a>
+                <a href="collections.html" class="text-secondary hover:text-gray-600 nav-link">Collections</a>
+                <a href="about.html" class="text-secondary hover:text-gray-600 nav-link font-medium">About</a>
+                <a href="contact.html" class="text-secondary hover:text-gray-600 nav-link">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+               
+                <a href="#" class="text-secondary hover:text-gray-600 relative">
+                    <i class="fas fa-heart"></i>
+                    <span class="absolute -top-2 -right-2  text-xs rounded-full h-4 w-4 flex items-center justify-center"></span>
+                </a>
+                <a href="cart.html" class="text-secondary hover:text-gray-600 relative">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-yellow-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center"></span>
+                </a>
+                <a href="javascript:void(0)" id="profile-link" class="text-black hover:text-gray-200">
+                    <i class="fas fa-user"></i>
+                </a>
+                <button id="mobile-menu-button" class="md:hidden text-secondary hover:text-gray-600">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-secondary hover:bg-gray-100">Home</a>
+                <a href="shop.html" class="block px-3 py-2 text-secondary bg-gray-100 font-medium">Shop</a>
+                <a href="collections.html" class="block px-3 py-2 text-secondary hover:bg-gray-100">Collections</a>
+                <a href="about.html" class="block px-3 py-2 text-secondary hover:bg-gray-100">About</a>
+                <a href="contact.html" class="block px-3 py-2 text-secondary hover:bg-gray-100">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <main>
+        <!-- Hero Section -->
+        <section class="py-16 bg-gradient-to-b from-gray-100 to-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center max-w-3xl mx-auto" data-aos="fade-up">
+                    <h1 class="text-4xl md:text-6xl font-serif font-bold mb-6">Discover Our <span class="text-secondary">Collections</span></h1>
+                    <p class="text-gray-600 text-lg mb-8">Curated fashion for every style, season, and occasion. From timeless classics to contemporary trends.</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="category-tag bg-secondary/20 text-secondary">#Sustainable</span>
+                        <span class="category-tag bg-secondary/20 text-secondary">#Handcrafted</span>
+                        <span class="category-tag bg-secondary/20 text-secondary">#Timeless</span>
+                        <span class="category-tag bg-secondary/20 text-secondary">#Contemporary</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Featured Collections Showcase -->
+        <section class="py-16 featured-section">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                    <!-- Men's Featured Collection -->
+                    <div class="featured-collection" data-aos="fade-right">
+                        <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80"
+                             alt="Men's Collection" 
+                             class="w-full h-full object-cover">
+                        <div class="featured-overlay">
+                            <span class="category-tag">Men's Collection</span>
+                            <h2 class="text-3xl md:text-4xl font-serif font-bold mb-2">Casual Outifts</h2>
+                            <p class="text-gray-200 mb-4 max-w-xl">Sophisticated pieces crafted for the modern gentleman.</p>
+                            <a href="#collections" class="inline-flex items-center bg-secondary hover:bg-secondary/90 text-white px-6 py-3 rounded-sm transition">
+                                Explore Men's
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Women's Featured Collection -->
+                    <div class="featured-collection" data-aos="fade-left">
+                        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" 
+                             alt="Women's Collection" 
+                             class="w-full h-[500px] object-cover">
+                        <div class="featured-overlay">
+                            <span class="category-tag">Women's Collection</span>
+                            <h2 class="text-3xl md:text-4xl font-serif font-bold mb-2">Summer Elegance</h2>
+                            <p class="text-gray-200 mb-4 max-w-xl">Effortless style for the confident, modern woman.</p>
+                            <a href="#collections" class="inline-flex items-center bg-secondary hover:bg-secondary/90 text-white px-6 py-3 rounded-sm transition">
+                                Explore Women's
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Seasonal Highlight -->
+                <div class="seasonal-highlight rounded-xl mb-16" data-aos="fade-up">
+                    <div class="container mx-auto px-4">
+                        <div class="text-center max-w-3xl mx-auto">
+                            <h2 class="text-3xl md:text-4xl font-serif font-bold mb-6">Seasonal Collections</h2>
+                            <p class="text-gray-600 mb-8">Discover our latest seasonal collections designed to keep you stylish throughout the year.</p>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                                <div class="p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition">
+                                    <div class="text-secondary text-3xl mb-2">
+                                        <i class="fas fa-sun"></i>
+                                    </div>
+                                    <h3 class="font-serif font-bold mb-1">Summer</h3>
+                                    <p class="text-sm text-gray-500">Light & Breezy</p>
+                                </div>
+                                
+                                <div class="p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition">
+                                    <div class="text-secondary text-3xl mb-2">
+                                        <i class="fas fa-leaf"></i>
+                                    </div>
+                                    <h3 class="font-serif font-bold mb-1">Autumn</h3>
+                                    <p class="text-sm text-gray-500">Warm & Cozy</p>
+                                </div>
+                                
+                                <div class="p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition">
+                                    <div class="text-secondary text-3xl mb-2">
+                                        <i class="fas fa-snowflake"></i>
+                                    </div>
+                                    <h3 class="font-serif font-bold mb-1">Winter</h3>
+                                    <p class="text-sm text-gray-500">Elegant & Warm</p>
+                                </div>
+                                
+                                <div class="p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition">
+                                    <div class="text-secondary text-3xl mb-2">
+                                        <i class="fas fa-seedling"></i>
+                                    </div>
+                                    <h3 class="font-serif font-bold mb-1">Spring</h3>
+                                    <p class="text-sm text-gray-500">Fresh & Vibrant</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filters -->
+                <div id="collections" class="filter-container pb-8 mb-12" data-aos="fade-up">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                        <h2 class="text-3xl font-serif font-bold mb-6 md:mb-0">Browse Collections</h2>
+                    </div>
+                    
+                    <div class="filter-pills-container mb-8">
+                        <div class="mb-4">
+                            <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-2">Gender</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <button class="filter-pill gender-filter active" data-filter="all">All</button>
+                                <button class="filter-pill gender-filter" data-filter="men">Men</button>
+                                <button class="filter-pill gender-filter" data-filter="women">Women</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collections Grid -->
+                <div id="collections-grid" class="collection-grid">
+                    <!-- Collection items will be generated here by JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Newsletter Section -->
+        <section class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+                    <h2 class="text-3xl font-serif font-bold mb-4">Stay Updated</h2>
+                    <p class="text-gray-600 mb-8">Subscribe to our newsletter to receive updates on new collections, exclusive offers, and styling tips.</p>
+                    <div class="flex flex-col md:flex-row gap-2 max-w-md mx-auto">
+                        <input type="email" placeholder="Your email address" class="px-4 py-3 w-full border border-gray-300 focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none rounded-md">
+                        <button class="bg-secondary hover:bg-secondary/90 text-white px-6 py-3 rounded-md whitespace-nowrap">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-serif font-bold mb-4">RIMI</h3>
+                    <p class="text-gray-400">Elevating everyday style with timeless elegance and contemporary designs.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">Collections</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Collections</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Men</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Women</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Summer</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Winter</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Connect</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                    <p class="text-gray-400">Subscribe to our newsletter</p>
+                    <div class="mt-2 flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 w-full text-gray-900 focus:outline-none">
+                        <button class="bg-secondary hover:bg-secondary/90 text-white px-4 py-2">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 RIMI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+    <script src="js/collection.js"></script>
+    <script src="js/cart.js"></script>
+    </div><!-- end barba container -->
+  </div><!-- end barba wrapper -->
+  <script src="barba-transitions.js"></script>
+</body>
+</html>

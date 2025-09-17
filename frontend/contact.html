@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - RIMI Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f8f4f0',
+                        secondary: '#333333',
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #333;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .page-header {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: #333;
+            box-shadow: 0 0 0 2px rgba(51, 51, 51, 0.1);
+        }
+        .contact-info-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .contact-info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .map-container {
+            filter: grayscale(1) contrast(1.2);
+            transition: filter 0.3s ease;
+        }
+        .map-container:hover {
+            filter: grayscale(0) contrast(1);
+        }
+    </style>
+  <!-- Barba.js CDN -->
+  <script src="https://unpkg.com/@barba/core"></script>
+  <link rel="stylesheet" href="barba-transition.css">
+</head>
+<body class="bg-primary text-secondary" data-scroll-container>
+  <div class="barba-transition-overlay"></div>
+  <div id="barba-wrapper" data-barba="wrapper">
+    <div data-barba="container" data-barba-namespace="contact">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <a href="index.html" class="text-secondary text-2xl font-serif font-bold tracking-wider">RIMI</a>
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold">
+                <a href="index.html" class="text-secondary hover:text-gray-600 nav-link">Home</a>
+                <a href="shop.html" class="text-secondary hover:text-gray-600 nav-link">Shop</a>
+                <a href="collections.html" class="text-secondary hover:text-gray-600 nav-link">Collections</a>
+                <a href="about.html" class="text-secondary hover:text-gray-600 nav-link">About</a>
+                <a href="contact.html" class="text-secondary hover:text-gray-600 nav-link font-medium">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-secondary hover:text-gray-600">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="#" class="text-secondary hover:text-gray-600 relative">
+                    <i class="fas fa-heart"></i>
+                    <span class="absolute -top-2 -right-2  text-xs rounded-full h-4 w-4 flex items-center justify-center"></span>
+                </a>
+                <a href="cart.html" class="text-secondary hover:text-gray-600 relative">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-yellow-500 text-xs rounded-full h-4 w-4 flex items-center justify-center"></span>
+                </a>
+                <a href="javascript:void(0)" id="profile-link" class="text-black hover:text-gray-200">
+                    <i class="fas fa-user"></i>
+                </a>
+                <button id="mobile-menu-button" class="md:hidden text-secondary hover:text-gray-600">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-secondary hover:bg-gray-100">Home</a>
+                <a href="shop.html" class="block px-3 py-2 text-secondary hover:bg-gray-100">Shop</a>
+                <a href="collections.html" class="block px-3 py-2 text-secondary hover:bg-gray-100">Collections</a>
+                <a href="about.html" class="block px-3 py-2 text-secondary hover:bg-gray-100">About</a>
+                <a href="contact.html" class="block px-3 py-2 text-secondary bg-gray-100 font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-white text-4xl md:text-5xl font-serif font-bold mb-4">Contact Us</h1>
+            <p class="text-white text-lg">We'd love to hear from you</p>
+        </div>
+    </div>
+
+    <!-- Contact Content -->
+    <div class="container mx-auto px-6 py-16">
+        <!-- Contact Info Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="bg-white p-8 rounded-sm shadow-sm text-center contact-info-card">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-full mb-6">
+                    <i class="fas fa-map-marker-alt text-2xl text-secondary"></i>
+                </div>
+                <h3 class="text-xl font-medium mb-2">Visit Us</h3>
+                <p class="text-gray-600">123 Fashion Street</p>
+                <p class="text-gray-600">New York, NY 10001</p>
+            </div>
+            
+            <div class="bg-white p-8 rounded-sm shadow-sm text-center contact-info-card">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-full mb-6">
+                    <i class="fas fa-envelope text-2xl text-secondary"></i>
+                </div>
+                <h3 class="text-xl font-medium mb-2">Email Us</h3>
+                <p class="text-gray-600">info@rimi.com</p>
+                <p class="text-gray-600">support@rimi.com</p>
+            </div>
+            
+            <div class="bg-white p-8 rounded-sm shadow-sm text-center contact-info-card">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-full mb-6">
+                    <i class="fas fa-phone-alt text-2xl text-secondary"></i>
+                </div>
+                <h3 class="text-xl font-medium mb-2">Call Us</h3>
+                <p class="text-gray-600">+1 (555) 123-4567</p>
+                <p class="text-gray-600">Mon-Fri, 9am-6pm EST</p>
+            </div>
+        </div>
+        
+        <div class="flex flex-col lg:flex-row gap-12">
+            <!-- Contact Form -->
+            <div class="w-full lg:w-1/2">
+                <h2 class="text-3xl font-serif font-bold mb-8">Send Us a Message</h2>
+                <form class="contact-form">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Your Email</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                        <select id="subject" name="subject" class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none">
+                            <option value="general">General Inquiry</option>
+                            <option value="order">Order Status</option>
+                            <option value="returns">Returns & Exchanges</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Your Message</label>
+                        <textarea id="message" name="message" rows="6" class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none" required></textarea>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="h-4 w-4 text-secondary focus:ring-secondary border-gray-300 rounded">
+                            <span class="ml-2 text-sm text-gray-600">I agree to receive marketing communications from RIMI</span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="bg-secondary text-white px-8 py-3 rounded-sm hover:bg-opacity-90 transition-colors">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Map -->
+            <div class="w-full lg:w-1/2">
+                <h2 class="text-3xl font-serif font-bold mb-8">Find Us</h2>
+                <div class="map-container h-96 rounded-sm overflow-hidden">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.11976397304903!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sin!4v1659123456789!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                
+                <div class="mt-8">
+                    <h3 class="text-xl font-medium mb-4">Store Hours</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="text-gray-600">Monday - Friday</div>
+                        <div>10:00 AM - 8:00 PM</div>
+                        <div class="text-gray-600">Saturday</div>
+                        <div>10:00 AM - 6:00 PM</div>
+                        <div class="text-gray-600">Sunday</div>
+                        <div>11:00 AM - 5:00 PM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FAQ Section -->
+    <section class="bg-gray-100 py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-serif font-bold text-center mb-12">Frequently Asked Questions</h2>
+            
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="bg-white p-6 rounded-sm shadow-sm">
+                    <h3 class="text-lg font-medium mb-2">How can I track my order?</h3>
+                    <p class="text-gray-600">Once your order has shipped, you will receive a shipping confirmation email with a tracking number. You can use this number to track your package on our website or the carrier's website.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-sm shadow-sm">
+                    <h3 class="text-lg font-medium mb-2">What is your return policy?</h3>
+                    <p class="text-gray-600">We offer a 30-day return policy for all unworn items in their original condition with tags attached. Please visit our Returns page for more information on how to initiate a return.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-sm shadow-sm">
+                    <h3 class="text-lg font-medium mb-2">Do you ship internationally?</h3>
+                    <p class="text-gray-600">Yes, we ship to most countries worldwide. International shipping rates and delivery times vary depending on the destination. You can view shipping options during checkout.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-sm shadow-sm">
+                    <h3 class="text-lg font-medium mb-2">How can I change or cancel my order?</h3>
+                    <p class="text-gray-600">If you need to change or cancel your order, please contact our customer service team as soon as possible. We process orders quickly, so we cannot guarantee that changes can be made once an order is placed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-serif font-bold mb-4">Stay Connected</h2>
+            <p class="text-gray-600 mb-8 max-w-md mx-auto">Subscribe to our newsletter and be the first to know about new collections and exclusive offers.</p>
+            <form class="flex flex-col md:flex-row max-w-md mx-auto">
+                <input type="email" placeholder="Your email address" class="px-4 py-3 mb-2 md:mb-0 md:mr-2 w-full focus:outline-none border border-gray-300">
+                <button type="submit" class="bg-secondary text-white px-6 py-3 hover:bg-opacity-90 transition-colors">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-serif font-bold mb-4">RIMI</h3>
+                    <p class="text-gray-300 mb-4">Elevating fashion with timeless elegance and contemporary designs.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Best Sellers</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Sale</a></li>
+                        <li><a href="collections.html" class="text-gray-300 hover:text-white">Collections</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Help</h4>
+                    <ul class="space-y-2">
+                        <li><a href="contact.html" class="text-gray-300 hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>123 Fashion Street</li>
+                        <li>New York, NY 10001</li>
+                        <li>info@rimi.com</li>
+                        <li>+1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 RIMI. All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 text-sm hover:text-white">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 text-sm hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script src="js/auth-check.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Form submission handler
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Show success message
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+    </div><!-- end barba container -->
+  </div><!-- end barba wrapper -->
+  <script src="barba-transitions.js"></script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - RIMI Fashion Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f8f4f0',
+                        secondary: '#333333',
+                        accent: '#D6A461',
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f9f9f9;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #333;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            border-color: #D6A461;
+            box-shadow: 0 0 0 2px rgba(214, 164, 97, 0.2);
+        }
+        .checkout-btn {
+            background: linear-gradient(90deg, #333333, #555555);
+            transition: all 0.3s ease;
+        }
+        .checkout-btn:hover {
+            background: linear-gradient(90deg, #D6A461, #f8b500);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(214, 164, 97, 0.3);
+        }
+        .shipping-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .shipping-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .payment-option {
+            transition: all 0.3s ease;
+        }
+        .payment-option:hover {
+            border-color: #D6A461;
+        }
+        .payment-option.selected {
+            border-color: #D6A461;
+            background-color: rgba(214, 164, 97, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-secondary">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <a href="index.html" class="text-secondary text-2xl font-serif font-bold tracking-wider">RIMI</a>
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold">
+                <a href="index.html" class="text-secondary hover:text-gray-600 nav-link">Home</a>
+                <a href="shop.html" class="text-secondary hover:text-gray-600 nav-link">Shop</a>
+                <a href="collections.html" class="text-secondary hover:text-gray-600 nav-link">Collections</a>
+                <a href="about.html" class="text-secondary hover:text-gray-600 nav-link">About</a>
+                <a href="contact.html" class="text-secondary hover:text-gray-600 nav-link">Contact</a>
+            </div>
+            <div class="flex items-center space-x-5">
+               
+                <a href="#" class="text-secondary hover:text-gray-600 relative p-2">
+                    <i class="fas fa-heart"></i>
+                    <span class="absolute -top-1 -right-1 bg-accent text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">2</span>
+                </a>
+                <a href="cart.html" class="text-accent hover:text-gray-600 relative p-2">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-accent text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </a>
+                <a href="javascript:void(0)" id="profile-link" class="text-secondary hover:text-gray-600 p-2">
+                    <i class="fas fa-user"></i>
+                </a>
+                <button id="mobile-menu-button" class="md:hidden text-secondary hover:text-gray-600 p-2">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-secondary hover:bg-gray-100 rounded">Home</a>
+                <a href="shop.html" class="block px-3 py-2 text-secondary hover:bg-gray-100 rounded">Shop</a>
+                <a href="collections.html" class="block px-3 py-2 text-secondary hover:bg-gray-100 rounded">Collections</a>
+                <a href="about.html" class="block px-3 py-2 text-secondary hover:bg-gray-100 rounded">About</a>
+                <a href="contact.html" class="block px-3 py-2 text-secondary hover:bg-gray-100 rounded">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="bg-white py-3 border-b border-gray-200">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center text-sm">
+                <a href="index.html" class="text-gray-600 hover:text-accent">Home</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <a href="shop.html" class="text-gray-600 hover:text-accent">Shop</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <a href="cart.html" class="text-gray-600 hover:text-accent">Cart</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <span class="text-accent font-medium">Checkout</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Section -->
+    <section class="py-12">
+        <div class="container mx-auto px-6">
+            <h1 class="text-3xl font-serif font-bold mb-8">Checkout</h1>
+            
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Shipping Form -->
+                <div class="lg:w-2/3">
+                    <div class="bg-white p-6 rounded-lg shadow-sm mb-6 shipping-card">
+                        <h2 class="text-xl font-medium mb-6 pb-4 border-b border-gray-100">Shipping Information</h2>
+                        
+                        <form id="shipping-form" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="first-name" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                                    <input type="text" id="first-name" name="first-name" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required>
+                                </div>
+                                <div>
+                                    <label for="last-name" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                                    <input type="text" id="last-name" name="last-name" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                <input type="email" id="email" name="email" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required>
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required>
+                            </div>
+                            
+                            <div>
+                                <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Street Address</label>
+                                <input type="text" id="address" name="address" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="city" class="block text-sm font-medium text-gray-700 mb-1">City</label>
+                                    <input type="text" id="city" name="city" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required>
+                                </div>
+                                <div>
+                                    <label for="state" class="block text-sm font-medium text-gray-700 mb-1">State/Province</label>
+                                    <input type="text" id="state" name="state" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required>
+                                </div>
+                                <div>
+                                    <label for="postal-code" class="block text-sm font-medium text-gray-700 mb-1">Postal Code</label>
+                                    <input type="text" id="postal-code" name="postal-code" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" id="billing-same" name="billing-same" class="h-4 w-4 text-accent focus:ring-accent border-gray-300 rounded" checked>
+                                    <span class="ml-2 text-sm text-gray-700">Billing address same as shipping</span>
+                                </label>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Billing Address (Hidden by default) -->
+                    <div id="billing-address-container" class="bg-white p-6 rounded-lg shadow-sm mb-6 hidden shipping-card">
+                        <h2 class="text-xl font-medium mb-6 pb-4 border-b border-gray-100">Billing Information</h2>
+                        
+                        <form id="billing-form" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="billing-first-name" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                                    <input type="text" id="billing-first-name" name="billing-first-name" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="billing-last-name" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                                    <input type="text" id="billing-last-name" name="billing-last-name" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="billing-address" class="block text-sm font-medium text-gray-700 mb-1">Street Address</label>
+                                <input type="text" id="billing-address" name="billing-address" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none">
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="billing-city" class="block text-sm font-medium text-gray-700 mb-1">City</label>
+                                    <input type="text" id="billing-city" name="billing-city" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="billing-state" class="block text-sm font-medium text-gray-700 mb-1">State/Province</label>
+                                    <input type="text" id="billing-state" name="billing-state" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="billing-postal-code" class="block text-sm font-medium text-gray-700 mb-1">Postal Code</label>
+                                    <input type="text" id="billing-postal-code" name="billing-postal-code" class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Payment Method -->
+                    <div class="bg-white p-6 rounded-lg shadow-sm mb-6 shipping-card">
+                        <h2 class="text-xl font-medium mb-6 pb-4 border-b border-gray-100">Payment Method</h2>
+                        
+                        <div class="space-y-4">
+                            <div class="payment-option selected border border-gray-200 p-4 rounded-md flex items-center">
+                                <input type="radio" id="credit-card" name="payment-method" class="h-4 w-4 text-accent focus:ring-accent border-gray-300" checked>
+                                <label for="credit-card" class="ml-3 flex items-center justify-between w-full">
+                                    <span class="text-sm font-medium text-gray-700">Credit Card</span>
+                                    <div class="flex space-x-2">
+                                        <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa" class="h-6">
+                                        <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="MasterCard" class="h-6">
+                                        <img src="https://cdn-icons-png.flaticon.com/512/196/196539.png" alt="American Express" class="h-6">
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="payment-option border border-gray-200 p-4 rounded-md flex items-center">
+                                <input type="radio" id="paypal" name="payment-method" class="h-4 w-4 text-accent focus:ring-accent border-gray-300">
+                                <label for="paypal" class="ml-3 flex items-center justify-between w-full">
+                                    <span class="text-sm font-medium text-gray-700">PayPal</span>
+                                    <img src="https://cdn-icons-png.flaticon.com/512/196/196565.png" alt="PayPal" class="h-6">
+                                </label>
+                            </div>
+                            
+                            <div class="payment-option border border-gray-200 p-4 rounded-md flex items-center">
+                                <input type="radio" id="cash-on-delivery" name="payment-method" class="h-4 w-4 text-accent focus:ring-accent border-gray-300">
+                                <label for="cash-on-delivery" class="ml-3 block text-sm font-medium text-gray-700">Cash on Delivery</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="lg:w-1/3">
+                    <div class="bg-white p-6 rounded-lg shadow-sm sticky top-24 shipping-card">
+                        <h2 class="text-xl font-medium mb-6 pb-4 border-b border-gray-100">Order Summary</h2>
+                        
+                        <div id="cart-items" class="divide-y divide-gray-100 mb-6">
+                            <!-- Cart items will be loaded here -->
+                        </div>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Subtotal</span>
+                                <span id="subtotal" class="font-medium">₹0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Shipping</span>
+                                <span id="shipping" class="text-green-600">₹0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Tax</span>
+                                <span id="tax">₹0.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between font-medium text-lg pt-4 border-t border-gray-100 mb-6">
+                            <span>Total</span>
+                            <span id="total" class="text-accent">₹0.00</span>
+                        </div>
+                        
+                        <button id="place-order-btn" class="checkout-btn w-full text-white py-3 px-4 rounded-md font-medium flex items-center justify-center">
+                            <span>PLACE ORDER</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                        
+                        <a href="cart.html" class="block text-center text-secondary hover:underline mt-4">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            Return to Cart
+                        </a>
+                        
+                        <div class="mt-6 pt-6 border-t border-gray-100">
+                            <p class="text-sm text-gray-500 mb-4">We accept the following payment methods:</p>
+                            <div class="flex items-center justify-center space-x-4">
+                                <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa" class="h-8">
+                                <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="MasterCard" class="h-8">
+                                <img src="https://cdn-icons-png.flaticon.com/512/196/196565.png" alt="PayPal" class="h-8">
+                                <img src="https://cdn-icons-png.flaticon.com/512/196/196539.png" alt="American Express" class="h-8">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-12 mt-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-serif font-bold mb-4">RIMI</h3>
+                    <p class="text-gray-300 mb-4">Elevate your style with our curated collection of premium fashion items.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-accent transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white hover:text-accent transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white hover:text-accent transition-colors"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white hover:text-accent transition-colors"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="shop.html" class="text-gray-300 hover:text-accent transition-colors">All Products</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-accent transition-colors">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-accent transition-colors">Best Sellers</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-accent transition-colors">Sale Items</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Customer Service</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-accent transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-accent transition-colors">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-accent transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-accent transition-colors">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Newsletter</h4>
+                    <p class="text-gray-300 mb-4">Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email address" class="px-4 py-2 w-full focus:outline-none text-secondary rounded-l">
+                        <button class="bg-accent text-white px-4 py-2 rounded-r hover:bg-opacity-90 transition-colors">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-300 text-sm mb-4 md:mb-0">© 2023 RIMI Fashion. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-300 hover:text-accent transition-colors text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-300 hover:text-accent transition-colors text-sm">Terms of Service</a>
+                    <a href="#" class="text-gray-300 hover:text-accent transition-colors text-sm">Shipping Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle billing address form based on checkbox
+            const billingSameCheckbox = document.getElementById('billing-same');
+            const billingAddressContainer = document.getElementById('billing-address-container');
+            
+            billingSameCheckbox.addEventListener('change', function() {
+                if (this.checked) {
+                    billingAddressContainer.classList.add('hidden');
+                } else {
+                    billingAddressContainer.classList.remove('hidden');
+                }
+            });
+            
+            // Payment method selection
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Check the radio button
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                });
+            });
+            
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

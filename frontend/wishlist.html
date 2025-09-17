@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - RIMI Fashion Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: #f8f8f8;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Product Cards */
+        .product-card {
+            transition: all 0.4s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 320px;
+        }
+        
+        .product-image {
+            transition: transform 0.7s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+        }
+        
+        .wishlist-btn.active i {
+            color: #ef4444;
+        }
+        
+        .empty-wishlist {
+            min-height: 400px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header/Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <a href="index.html" class="text-secondary text-2xl font-serif font-bold tracking-wider">RIMI</a>
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold">
+                <a href="index.html" class="text-secondary hover:text-gray-600 nav-link">Home</a>
+                <a href="shop.html" class="text-secondary hover:text-gray-600 nav-link">Shop</a>
+                <a href="collections.html" class="text-secondary hover:text-gray-600 nav-link">Collections</a>
+                <a href="about.html" class="text-secondary hover:text-gray-600 nav-link font-medium">About</a>
+                <a href="contact.html" class="text-secondary hover:text-gray-600 nav-link">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-secondary hover:text-gray-600 transition-transform hover:scale-110">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="wishlist.html" class="text-red-500 hover:text-red-600 relative transition-transform hover:scale-110">
+                    <i class="fas fa-heart"></i>
+                    <span id="wishlist-count" class="absolute -top-2 -right-2 bg-yellow-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center"></span>
+                </a>
+                <a href="cart.html" class="text-secondary hover:text-gray-600 relative transition-transform hover:scale-110">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-yellow-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center"></span>
+                </a>
+                <a href="javascript:void(0)" id="profile-link" class="text-black hover:text-gray-600 transition-transform hover:scale-110">
+                    <i class="fas fa-user"></i>
+                </a>
+                <button id="mobile-menu-button" class="md:hidden text-secondary hover:text-gray-600">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">Home</a>
+                <a href="shop.html" class="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">Shop</a>
+                <a href="collections.html" class="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">Collections</a>
+                <a href="about.html" class="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">About</a>
+                <a href="contact.html" class="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Breadcrumb -->
+    <div class="bg-white py-3 border-b border-gray-200">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center text-sm">
+                <a href="index.html" class="text-gray-600 hover:text-accent">Home</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <span class="text-accent font-medium">My Wishlist</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Wishlist Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <h1 class="text-3xl font-serif font-bold mb-8">My Wishlist</h1>
+            
+            <!-- Empty Wishlist State -->
+            <div id="empty-wishlist" class="hidden empty-wishlist flex flex-col items-center justify-center text-center py-12">
+                <div class="text-6xl text-red-400 mb-6">
+                    <i class="far fa-heart"></i>
+                </div>
+                <h2 class="text-2xl font-medium mb-4">Your wishlist is empty</h2>
+                <p class="text-gray-500 mb-8 max-w-md">Browse our collections and add your favorite items to your wishlist.</p>
+                <a href="collections.html" class="bg-secondary hover:bg-secondary/90 text-white px-6 py-3 rounded-sm transition shadow-md hover:shadow-lg">
+                    <i class="fas fa-shopping-bag mr-2"></i> Browse Collections
+                </a>
+            </div>
+            
+            <!-- Wishlist Products Grid -->
+            <div id="wishlist-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Products will be generated here by JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold mb-6">RIMI</h3>
+                    <p class="text-gray-400 leading-relaxed">Elevating everyday style with timeless elegance and contemporary designs.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-medium mb-6 border-b border-gray-800 pb-2">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white transition">Collections</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition">About</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-medium mb-6 border-b border-gray-800 pb-2">Customer Service</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Size Guide</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-medium mb-6 border-b border-gray-800 pb-2">Connect With Us</h4>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-xl transition hover:scale-110"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-xl transition hover:scale-110"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-xl transition hover:scale-110"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-xl transition hover:scale-110"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                    <p class="text-gray-400">Subscribe to our newsletter for updates on new collections and exclusive offers.</p>
+                    <div class="mt-4 flex">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 border border-gray-700 px-4 py-2 rounded-l-md focus:outline-none focus:ring-1 focus:ring-secondary w-full">
+                        <button class="bg-secondary hover:bg-secondary/90 text-white px-4 py-2 rounded-r-md transition">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 RIMI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="js/common.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Render wishlist items
+            renderWishlistItems();
+            
+            // Update cart count
+            updateCartCount();
+        });
+        
+        // Function to render wishlist items
+        function renderWishlistItems() {
+            const wishlistGrid = document.getElementById('wishlist-grid');
+            const emptyWishlist = document.getElementById('empty-wishlist');
+            const wishlist = window.wishlistFunctions.getWishlist();
+            
+            // Show empty state if wishlist is empty
+            if (wishlist.length === 0) {
+                wishlistGrid.classList.add('hidden');
+                emptyWishlist.classList.remove('hidden');
+                return;
+            }
+            
+            // Show wishlist grid if not empty
+            wishlistGrid.classList.remove('hidden');
+            emptyWishlist.classList.add('hidden');
+            
+            // Clear wishlist grid
+            wishlistGrid.innerHTML = '';
+            
+            // Get all products from collection-detail.js
+            const allProducts = window.products || [];
+            
+            // Render each wishlist item
+            wishlist.forEach(productId => {
+                // Find product by ID
+                const product = allProducts.find(p => p.id === productId);
+                
+                if (product) {
+                    const productCard = `
+                        <div class="product-card bg-white overflow-hidden">
+                            <div class="relative product-image-container">
+                                <img src="${product.image}" alt="${product.name}" class="product-image w-full h-full object-cover">
+                                <button class="wishlist-btn absolute top-4 right-4 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md z-10 transition-all hover:transform hover:scale-110 active" data-product-id="${product.id}">
+                                    <i class="fas fa-heart text-red-500"></i>
+                                </button>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-medium mb-1">${product.name}</h3>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-secondary font-bold">₹${product.price.toFixed(2)}</span>
+                                    <button class="add-to-cart-btn" data-product-id="${product.id}">
+                                        <i class="fas fa-shopping-bag"></i>
+                                    </button>
+                                </div>
+                                <div class="mt-4">
+                                    <a href="product-detail.html?id=${product.id}" class="block w-full bg-secondary text-white text-center py-2 hover:bg-opacity-90 transition-colors">
+                                        View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    wishlistGrid.innerHTML += productCard;
+                }
+            });
+            
+            // Add event listeners to wishlist buttons
+            document.querySelectorAll('.wishlist-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-product-id');
+                    window.wishlistFunctions.removeFromWishlist(productId);
+                    renderWishlistItems(); // Re-render wishlist items
+                });
+            });
+            
+            // Add event listeners to add-to-cart buttons
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-product-id');
+                    addToCart(productId);
+                });
+            });
+        }
+        
+        // Function to update cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = document.getElementById('cart-count');
+            
+            if (cartCount) {
+                let totalItems = 0;
+                cart.forEach(item => {
+                    totalItems += item.quantity || 1;
+                });
+                
+                cartCount.textContent = totalItems;
+                
+                if (totalItems > 0) {
+                    cartCount.classList.remove('hidden');
+                } else {
+                    cartCount.classList.add('hidden');
+                }
+            }
+        }
+        
+        // Function to add product to cart
+        function addToCart(productId) {
+            // Get cart from localStorage
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Get all products from collection-detail.js
+            const allProducts = window.products || [];
+            
+            // Find product by ID
+            const product = allProducts.find(p => p.id === productId);
+            
+            if (product) {
+                // Check if product is already in cart
+                const existingItemIndex = cart.findIndex(item => item.id === productId);
+                
+                if (existingItemIndex !== -1) {
+                    // Update quantity if product already exists
+                    cart[existingItemIndex].quantity += 1;
+                } else {
+                    // Add new item to cart
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        quantity: 1,
+                        size: product.sizes[0] // Default to first size
+                    });
+                }
+                
+                // Save cart to localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // Update cart count
+                updateCartCount();
+                
+                // Show notification
+                showNotification(`${product.name} added to cart!`);
+            }
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            // Check if notification container exists
+            let notificationContainer = document.getElementById('notification-container');
+            
+            // Create notification container if it doesn't exist
+            if (!notificationContainer) {
+                notificationContainer = document.createElement('div');
+                notificationContainer.id = 'notification-container';
+                notificationContainer.className = 'fixed bottom-4 right-4 z-50';
+                document.body.appendChild(notificationContainer);
+            }
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = 'bg-secondary text-white px-4 py-2 rounded shadow-lg mb-2 transform transition-transform duration-300 translate-y-0';
+            notification.textContent = message;
+            
+            // Add notification to container
+            notificationContainer.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.add('translate-y-full', 'opacity-0');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

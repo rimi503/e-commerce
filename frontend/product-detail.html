@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - RIMI Fashion Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f8f4f0',
+                        secondary: '#333333',
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #333;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .size-option input[type="radio"] {
+            display: none;
+        }
+        .size-option input[type="radio"] + label {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .size-option input[type="radio"]:checked + label {
+            background-color: #333;
+            color: white;
+            border-color: #333;
+        }
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+        }
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            background-color: #f8f8f8;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-primary text-secondary">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <a href="index.html" class="text-secondary text-2xl font-serif font-bold tracking-wider">RIMI</a>
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold">
+                <a href="index.html" class="text-secondary hover:text-gray-600 nav-link">Home</a>
+                <a href="shop.html" class="text-secondary hover:text-gray-600 nav-link font-medium">Shop</a>
+                <a href="collections.html" class="text-secondary hover:text-gray-600 nav-link font-medium">Collections</a>
+                <a href="about.html" class="text-secondary hover:text-gray-600 nav-link">About</a>
+                <a href="#" class="text-secondary hover:text-gray-600 nav-link">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-secondary hover:text-gray-600">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="#" class="text-secondary hover:text-gray-600 relative">
+                    <i class="fas fa-heart"></i>
+                    <span class="absolute -top-2 -right-2 bg-yellow-400 text-xs rounded-full h-4 w-4 flex items-center justify-center">2</span>
+                </a>
+                <a href="cart.html" class="text-secondary hover:text-gray-600 relative">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-yellow-400 text-xs rounded-full h-4 w-4 flex items-center justify-center">0</span>
+                </a>
+                <a href="profile.html" id="profile-link" class="text-black hover:text-gray-200">
+                    <i class="fas fa-user"></i>
+                </a>
+                <button id="mobile-menu-button" class="md:hidden text-secondary hover:text-gray-600">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-secondary hover:bg-gray-100">Home</a>
+                <a href="shop.html" class="block px-3 py-2 text-secondary bg-gray-100 font-medium">Shop</a>
+                <a href="#" class="block px-3 py-2 text-secondary hover:bg-gray-100">Collections</a>
+                <a href="#" class="block px-3 py-2 text-secondary hover:bg-gray-100">About</a>
+                <a href="#" class="block px-3 py-2 text-secondary hover:bg-gray-100">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="bg-gray-100 py-3">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center text-sm">
+                <a href="index.html" class="text-gray-600 hover:text-secondary">Home</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <a href="shop.html" class="text-gray-600 hover:text-secondary">Shop</a>
+                <span class="mx-2 text-gray-400">/</span>
+                <span id="product-category" class="text-gray-600"></span>
+                <span class="mx-2 text-gray-400">/</span>
+                <span id="product-name" class="text-secondary"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Section -->
+    <section class="py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row -mx-4">
+                <!-- Product Images -->
+                <div class="md:w-1/2 px-4 mb-8 md:mb-0">
+                    <div class="sticky top-32">
+                        <div class="mb-4 overflow-hidden">
+                            <img id="product-image" src="" alt="Product" class="w-full h-auto object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="md:w-1/2 px-4">
+                    <div id="product-badge" class="mb-4"></div>
+                    <h1 id="detail-product-name" class="text-3xl font-serif font-bold mb-2"></h1>
+                    <div class="flex items-center mb-4">
+                        <div id="product-rating" class="flex text-yellow-400"></div>
+                        <span id="product-reviews" class="text-gray-500 text-sm ml-2"></span>
+                    </div>
+                    <div id="product-price" class="text-2xl font-medium mb-6"></div>
+                    <div id="product-availability" class="mb-6"></div>
+                    <p class="text-gray-600 mb-8">
+                        Experience luxury and comfort with our premium quality fashion items. Each piece is carefully crafted with attention to detail and made from the finest materials to ensure durability and style.
+                    </p>
+
+                    <!-- Size Selection -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-medium mb-3">Size</h3>
+                        <div id="size-options" class="flex space-x-2"></div>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-medium mb-3">Quantity</h3>
+                        <div class="flex items-center">
+                            <button id="decrease-quantity" class="quantity-btn">-</button>
+                            <input type="number" id="quantity" class="quantity-input mx-2 border border-gray-300 py-1" value="1" min="1" max="10">
+                            <button id="increase-quantity" class="quantity-btn">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                        <button id="add-to-cart" class="bg-secondary text-white px-8 py-3 hover:bg-opacity-90 transition-colors">
+                            Add to Cart
+                        </button>
+                        <button id="buy-now" class="bg-yellow-400 text-secondary px-8 py-3 hover:bg-opacity-90 transition-colors">
+                            Buy Now
+                        </button>
+                        <button id="add-to-wishlist" class="border border-secondary text-bold px-8 py-3 hover:bg-zinc-800 hover:text-white transition-colors flex items-center justify-center">
+                            <i class="fas fa-heart mr-2 text-red-500"></i> Add to Wishlist
+                        </button>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="mt-10 border-t border-gray-200 pt-6">
+                        <div class="mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-truck text-gray-500 mr-3"></i>
+                                <span>Free shipping on orders over $100</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-undo text-gray-500 mr-3"></i>
+                                <span>30-day return policy</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center">
+                                <i class="fas fa-shield-alt text-gray-500 mr-3"></i>
+                                <span>Secure payment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Description Tabs -->
+            <div class="mt-16">
+                <div class="border-b border-gray-200">
+                    <div class="flex flex-wrap -mb-px">
+                        <button class="tab-button text-lg font-medium mr-8 py-4 border-b-2 border-secondary" data-tab="description">
+                            Description
+                        </button>
+                        <button class="tab-button text-lg font-medium mr-8 py-4 border-b-2 border-transparent text-gray-500" data-tab="details">
+                            Details
+                        </button>
+                        <button class="tab-button text-lg font-medium py-4 border-b-2 border-transparent text-gray-500" data-tab="reviews">
+                            Reviews
+                        </button>
+                    </div>
+                </div>
+                <div class="py-8">
+                    <div id="description-tab" class="tab-content">
+                        <p class="text-gray-600 leading-relaxed">
+                            Our products are designed with both style and comfort in mind. Each piece is carefully crafted using premium materials to ensure durability and a perfect fit. The attention to detail in our designs sets us apart, making our collection both timeless and contemporary.
+                        </p>
+                        <p class="text-gray-600 leading-relaxed mt-4">
+                            Whether you're looking for everyday essentials or statement pieces for special occasions, our collection offers versatile options that can be dressed up or down. Mix and match with other items in our collection for endless styling possibilities.
+                        </p>
+                    </div>
+                    <div id="details-tab" class="tab-content hidden">
+                        <h3 class="text-lg font-medium mb-4">Product Details</h3>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                            <li>Premium quality materials</li>
+                            <li>Carefully crafted with attention to detail</li>
+                            <li>Designed for comfort and style</li>
+                            <li>Easy care instructions</li>
+                            <li>Versatile styling options</li>
+                        </ul>
+                        <h3 class="text-lg font-medium mt-6 mb-4">Care Instructions</h3>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                            <li>Machine wash cold with similar colors</li>
+                            <li>Do not bleach</li>
+                            <li>Tumble dry low</li>
+                            <li>Iron on low heat if needed</li>
+                            <li>Do not dry clean</li>
+                        </ul>
+                    </div>
+                    <div id="reviews-tab" class="tab-content hidden">
+                        <div class="mb-8">
+                            <h3 class="text-lg font-medium mb-4">Customer Reviews</h3>
+                            <div class="flex items-center mb-2">
+                                <div id="reviews-rating" class="flex text-yellow-400"></div>
+                                <span id="reviews-count" class="text-gray-500 text-sm ml-2"></span>
+                            </div>
+                        </div>
+                        <div id="reviews-list" class="space-y-6">
+                            <!-- Reviews will be dynamically loaded here -->
+                            <div class="border-b border-gray-200 pb-6">
+                                <div class="flex items-center mb-2">
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">Jane D. - 2 months ago</span>
+                                </div>
+                                <h4 class="font-medium mb-2">Absolutely love it!</h4>
+                                <p class="text-gray-600">
+                                    This is exactly what I was looking for. The quality is excellent and it fits perfectly. I've received so many compliments!
+                                </p>
+                            </div>
+                            <div class="border-b border-gray-200 pb-6">
+                                <div class="flex items-center mb-2">
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">Michael T. - 1 month ago</span>
+                                </div>
+                                <h4 class="font-medium mb-2">Great product, minor issues</h4>
+                                <p class="text-gray-600">
+                                    The quality is great and I love the design. The only issue I had was with sizing, it runs a bit small. Otherwise, it's perfect!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="mt-16">
+                <h2 class="text-2xl font-serif font-bold mb-8">You May Also Like</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="related-products">
+                    <!-- Related products will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-serif font-bold mb-4">RIMI</h3>
+                    <p class="text-gray-300 mb-4">Elevating fashion with timeless elegance and contemporary designs.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Best Sellers</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Sale</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Collections</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Help</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>123 Fashion Street</li>
+                        <li>New York, NY 10001</li>
+                        <li>info@rimi.com</li>
+                        <li>+1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 RIMI. All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 text-sm hover:text-white">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 text-sm hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/product-detail.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>
